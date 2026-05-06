@@ -1,0 +1,49 @@
+<html>
+<head>
+<title>Form</title>
+</head>
+
+<body>
+
+<h2>Fill the Details</h2>
+
+<h3>Enter the Name</h3>
+<input type="text" id="name" required><br><br>
+
+<h3>Enter the Pincode (6 digits)</h3>
+<input type="number" id="pincode"><br><br>
+
+<h3>Enter the Email ID</h3>
+<input type="email" id="email"><br><br>
+
+<button onclick="validateForm()">Confirm</button>
+
+<script>
+function validateForm() {
+    let name = document.getElementById("name").value;
+    let pincode = document.getElementById("pincode").value;
+    let email = document.getElementById("email").value;
+
+    let emailPattern = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+
+    if(name == ""){
+        alert("Name is required");
+        return false;
+    }
+
+    if(pincode.length != 6){
+        alert("Pincode must be 6 digits");
+        return false;
+    }
+
+    if(!emailPattern.test(email)){
+        alert("Enter a valid email address");
+        return false;
+    }
+
+    alert("Form submitted successfully!");
+}
+</script>
+
+</body>
+</html>

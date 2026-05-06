@@ -1,0 +1,44 @@
+<html>
+<head>
+<title>AJAX Example</title>
+<style>
+body{
+font-family: Arial, sans-serif;
+margin:20px;
+}
+#dateDisplay{
+font-size:24px;
+margin-top:20px;
+}
+</style>
+</head>
+
+<body>
+
+<h1>AJAX Date Retrieval</h1>
+
+<button onclick="loadData()">Load Date</button>
+
+<div id="dateDisplay"></div>
+
+<script>
+function loadData()
+{
+    var xhttp = new XMLHttpRequest();
+
+    xhttp.onreadystatechange = function()
+    {
+        if (this.readyState == 4 && this.status == 200)
+        {
+            document.getElementById("dateDisplay").innerHTML =
+            "Date from file: " + this.responseText;
+        }
+    };
+
+    xhttp.open("GET", "date.txt", true);
+    xhttp.send();
+}
+</script>
+
+</body>
+</html>

@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Simple Calculator</title>
+
+<script>
+function insert(val)
+{
+    document.getElementById("display").value += val;
+}
+
+function clearDisplay()
+{
+    document.getElementById("display").value = "";
+}
+
+function calculate()
+{
+    var exp = document.getElementById("display").value;
+    document.getElementById("display").value = eval(exp);
+}
+</script>
+
+</head>
+
+<body>
+
+<h2>Calculator</h2>
+
+<input type="text" id="display" readonly>
+<br><br>
+
+<table border="1">
+
+<tr>
+<td><button onclick="insert('7')">7</button></td>
+<td><button onclick="insert('8')">8</button></td>
+<td><button onclick="insert('9')">9</button></td>
+<td><button onclick="insert('/')">/</button></td>
+</tr>
+
+<tr>
+<td><button onclick="insert('4')">4</button></td>
+<td><button onclick="insert('5')">5</button></td>
+<td><button onclick="insert('6')">6</button></td>
+<td><button onclick="insert('*')">*</button></td>
+</tr>
+
+<tr>
+<td><button onclick="insert('1')">1</button></td>
+<td><button onclick="insert('2')">2</button></td>
+<td><button onclick="insert('3')">3</button></td>
+<td><button onclick="insert('-')">-</button></td>
+</tr>
+
+<tr>
+<td><button onclick="insert('0')">0</button></td>
+<td><button onclick="insert('.')">.</button></td>
+<td><button onclick="calculate()">=</button></td>
+<td><button onclick="insert('+')">+</button></td>
+</tr>
+
+<tr>
+<td colspan="4"><button onclick="clearDisplay()">Clear</button></td>
+</tr>
+
+</table>
+
+</body>
+</html>

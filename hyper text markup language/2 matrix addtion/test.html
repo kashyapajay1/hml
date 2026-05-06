@@ -1,0 +1,72 @@
+
+<html>
+<body>
+
+<h3>Matrix Addition</h3>
+
+Rows: <input id="r">
+Columns: <input id="c">
+<button onclick="create()">Create</button>
+
+<div id="box"></div>
+
+<br>
+<button onclick="add()">Calculate</button>
+
+<p id="ans"></p>
+
+<script>
+
+function create()
+{
+var r=document.getElementById("r").value;
+var c=document.getElementById("c").value;
+var s="Matrix A<br>";
+
+for(var i=0;i<r;i++)
+{
+for(var j=0;j<c;j++)
+{
+s+="<input id='a"+i+j+"' size='2'>";
+}
+s+="<br>";
+}
+
+s+="<br>Matrix B<br>";
+
+for(var i=0;i<r;i++)
+{
+for(var j=0;j<c;j++)
+{
+s+="<input id='b"+i+j+"' size='2'>";
+}
+s+="<br>";
+}
+
+document.getElementById("box").innerHTML=s;
+}
+
+function add()
+{
+var r=document.getElementById("r").value;
+var c=document.getElementById("c").value;
+var res="Result<br>";
+
+for(var i=0;i<r;i++)
+{
+for(var j=0;j<c;j++)
+{
+var x=Number(document.getElementById("a"+i+j).value);
+var y=Number(document.getElementById("b"+i+j).value);
+res=res+(x+y)+" ";
+}
+res=res+"<br>";
+}
+
+document.getElementById("ans").innerHTML=res;
+}
+
+</script>
+
+</body>
+</html>
